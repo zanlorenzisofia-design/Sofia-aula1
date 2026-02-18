@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Criador de Cards</title>
+    <style>
+        body { font-family: sans-serif; background: #222; color: white; text-align: center; }
+        .card { border: 4px solid gold; border-radius: 15px; padding: 20px; width: 300px; margin: 20px auto; background: #333; display: none; }
+        img { border-radius: 10px; width: 100%; }
+        input { padding: 10px; border-radius: 5px; border: none; }
+        button { padding: 10px 20px; background: gold; border: none; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Mestre das Criaturas API</h1>
+    <input type="text" id="nomeMonstro" placeholder="Nome do monstro...">
+    <button onclick="invocar()">Invocar!</button>
+
+    <div id="card" class="card">
+        <h2 id="cardNome"></h2>
+        <img id="cardImg" src="" alt="Monstro">
+        <p>Elemento: <span id="cardElem"></span></p>
+        <p>Poder: <span id="cardPoder"></span></p>
+    </div>
+
+    <script>
+        async function invocar() {
+            const nome = document.getElementById('nomeMonstro').value;
+            const res = await fetch('/gerar-card', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({nome: nome})
+            });
+            const data = await res.json();
+            
+            document.getElementById('cardNome').innerText = data.nome;
+            document.getElementById('cardImg').src = data.imagem;
+            document.getElementById('cardElem').innerText = data.elemento;
+            document.getElementById('cardPoder').innerText = data.poder;
+            document.getElementById('card').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
